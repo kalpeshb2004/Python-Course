@@ -20,9 +20,7 @@ print(move_zero([0, 1, 0, 3, 12]))
 
 
 # **2. Remove Duplicates from Sorted Array (in-place)**
-
 # Input: `[1, 1, 2, 2, 3]`
-
 # Output: `[1, 2, 3]` (length 3)
 
 def remove_duplicates(arr):

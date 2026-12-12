@@ -130,6 +130,8 @@ def vowels_swpping(s):
 print(vowels_swpping("hello"))
 print(vowels_swpping("leetcode"))
 
+
+# **********
 # 7. Check if string is palindrome after removing at most 1 character
 # Input: "abca"
 # Expected Output: True (b ya c hatao to "aca" ya "aba" palindrome ban jaata)
