@@ -1,12 +1,9 @@
-def armstrong(num):
-    original = num
-    power = len(str(num))
-    total = 0
+def fibonicci(num):
 
-    while num > 0:
-        digit = num % 10
-        total += digit ** power
-        num = num // 10
+    a,b = 0,1
+    for i in range(num):
+        print(a,end=" ")
+        a , b = b , a + b
+    return num
 
-    return total == original
-print(armstrong(153))
+print(fibonicci(6))

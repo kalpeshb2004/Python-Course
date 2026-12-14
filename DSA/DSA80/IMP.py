@@ -87,6 +87,38 @@ def armstrong(num):
     return total == original
 print(armstrong(153))
 
+# Reverse digits: 12345 → 54321
+def reverse(num):
+    total = 0
+
+    while num > 0:
+        digit = num % 10
+        total = total * 10 + digit
+        num = num // 10
+
+    return total
+print(reverse(12345))
+
+# Prime check: 17 → True
+def prime(num):
+
+    for i in range(2,int(num ** 0.5) + 1):
+        if num % i == 0:
+            return False
+    return True
+print(prime(17))
+
+# Fibonacci series (N terms): 6 → [0,1,1,2,3,5]
+def fibonicci(num):
+
+    a,b = 0,1
+    for i in range(num):
+        print(a,end=" ")
+        a , b = b , a + b
+    return num
+
+print(fibonicci(6))
+
 
 
 
