@@ -1,9 +1,9 @@
-def fibonicci(num):
-
-    a,b = 0,1
-    for i in range(num):
-        print(a,end=" ")
-        a , b = b , a + b
-    return num
-
-print(fibonicci(6))
+def duplicate(str1):
+    seen = set()
+    result = []
+    for i in str1:
+        if i in seen and i not in result:
+            seen = i
+        result = i
+    return "".join(result)
+print(duplicate("programming"))

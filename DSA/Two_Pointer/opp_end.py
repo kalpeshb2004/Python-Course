@@ -42,19 +42,17 @@ print(array([1,2,3,4,5]))
 # # Input 2: "hello"
 # # Expected Output: False
 
-def  palindrome(s):
-    s = list(s)
+def palindrome(stre):
+    stre = list(stre)
     left = 0
-    right = len(s) - 1
-
+    right = len(stre) - 1
     while left < right:
-        if s[left] == s[right]:
-            return True
+        if stre[left] != stre[right]:
+            return False
         left += 1
         right -= 1
-    return False
 
-print(palindrome("madam"))
+    return True
 
 # 4. Valid palindrome (ignore spaces/punctuation, case)
 # Input: "A man, a plan, a canal: Panama"
@@ -80,7 +78,7 @@ def valid_palindrome(s):
 
     return True
 
-# print(valid_palindrome("A man, a plan, a canal: Panama"))
+print(valid_palindrome("A man, a plan, a canal: Panama"))
 
 # 5. Pair with given sum (sorted array)
 # Input: arr = [1, 2, 3, 4, 6], target = 6
