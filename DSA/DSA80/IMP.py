@@ -265,6 +265,194 @@ def duplicate(str1):
 
 print(duplicate("programming"))  # progamin
 
+# 3. Two Pointer
+
+# Reverse array: [1,2,3,4,5] → [5,4,3,2,1]
+def reverse_no(arr):
+    left = 0
+    right = len(arr) - 1
+
+    while left < right:
+        arr[left] , arr[right] = arr[right] , arr[left]
+        left += 1
+        right -= 1
+    return arr
+print(reverse_no([1,2,3,4,5]))
+
+# Pair with given sum (sorted): [1,2,3,4,6], target=6 → (2,4)
+arr = [1,2,3,4,6]
+target = 6
+left = 0
+right = len(arr) - 1
+
+while left < right:
+    total = arr[left] + arr[right]
+    if total == target:
+        print(arr[left],arr[right])
+        break
+    elif total < target:
+        left += 1
+    elif total > target:
+        right -= 1
+
+# Move zeros to end: [0,1,0,3,12] → [1,3,12,0,0]
+# isme order preserve nahi hoti 
+def move_zero(arr):
+    left = 0 
+    right = len(arr) - 1
+
+    while left < right:
+        while left < right and arr[left] != 0:
+            left += 1
+        while left < right and arr[right] == 0:
+            right -= 1
+
+        arr[left] , arr[right] = arr[right] , arr[left]
+        left += 1
+        right -= 1
+    return arr
+print(move_zero([0,1,0,3,12]))
+
+# 2nd approach with same direction O(n) he already
+def move_zero(arr):
+    slow = 0
+
+    for fast in range(len(arr)):
+        if arr[fast] != 0:
+            arr[slow] = arr[fast]
+            slow += 1
+
+    while slow < len(arr):
+        arr[slow] = 0
+        slow += 1
+    return arr
+print(move_zero([0,1,0,3,12]))
+
+# space complexity O(1) ke according
+def move_zero(arr):
+    slow = 0
+
+    for fast in range(len(arr)):
+        if arr[fast] != 0:
+            if slow != fast:                              # same jagah swap ki zarurat nahi
+                arr[slow], arr[fast] = arr[fast], arr[slow]
+            slow += 1
+
+    return arr
+
+print(move_zero([0, 1, 0, 3, 12]))   # [1, 3, 12, 0, 0]
+
+# Remove duplicates (sorted): [1,1,2,2,3] → [1,2,3]
+def duplicate(arr):
+    slow = 0
+    for fast in range(len(arr)):
+        if arr[fast] != arr[fast - 1]:
+            arr[slow] = arr[fast]
+            slow += 1
+    return arr[:slow]
+print(duplicate([1,1,2,2,3]))
+
+# Merge two sorted arrays: [1,3,5], [2,4,6] → [1,2,3,4,5,6]
+def merge_arr(arr1,arr2):
+    i = 0
+    j = 0
+    result= []
+    while i < len(arr1) and j < len(arr2):
+        if arr1[i] <= arr2[j]:
+            result.append(arr1[i])
+            result.append(arr2[j])
+            i += 1
+            j += 1
+    return result
+print(merge_arr([1,3,5], [2,4,6]))
+
+# Squares of sorted array: [-4,-1,0,3,10] → [0,1,9,16,100]
+def sq_sort_arr(arr):
+    result = []
+    left = 0
+    right = len(arr) - 1
+
+    while left <= right:
+        sq_left = arr[left] ** 2
+        sq_right = arr[right] ** 2
+
+        if sq_left > sq_right:
+            result.append(sq_left)
+            left += 1
+        else:
+            result.append(sq_right)
+            right -= 1
+
+    return result[::-1]
+print(sq_sort_arr([-4,-1,0,3,10]))
+
+# Is subsequence: "abc", "ahbgdc" → True
+def is_subsequence(str1,str2):
+    i = 0
+    j = 0
+    while i < len(str1) and j < len(str2):
+        if str1[i] == str2[j]:
+            i += 1
+        j += 1
+    return i == len(str1)
+print(is_subsequence("abc","ahbgdc"))
+
+# Sort colors (0,1,2): [2,0,1,2,0,1]→ [0,0,1,1,2,2]
+# national dutch flag algorithm
+def sort_color(arr):
+    low = 0
+    mid = 0
+    high = len(arr) - 1
+
+    while mid <= high:
+
+        if arr[mid] == 0:
+            arr[low] , arr[mid] = arr[mid] , arr[low]
+            low += 1
+            mid += 1
+
+        elif arr[mid] == 1:
+            mid += 1
+
+        else:
+            arr[mid] , arr[high] = arr[high] , arr[mid]
+            high -= 1
+
+    return arr
+print(sort_color([2,0,1,2,0,1]))
+
+# Container with most water: [1,8,6,2,5,4,8,3,7] → 49
+# kya karana he container me pani bharana he jada se jada o depend karega jada width aur jada hight par 
+# isliye hame hight aur width aur area (hight * width) chaiye 
+def container_most_water(arr):
+    left = 0
+    right = len(arr) - 1
+    max_area = 0
+
+    while left < right:
+        width = right - left
+        height = min(arr[left] , arr[right])
+        area = width * height
+        max_area = max(area,max_area)
+
+        if arr[left] < arr[right]:
+            left += 1
+        else:
+            right -= 1
+
+    return max_area
+print(container_most_water([1,8,6,2,5,4,8,3,7]))
+
+
+     
+
+
+
+
+
+
+
+
 
 
 
