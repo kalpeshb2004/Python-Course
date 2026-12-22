@@ -443,8 +443,177 @@ def container_most_water(arr):
     return max_area
 print(container_most_water([1,8,6,2,5,4,8,3,7]))
 
+# 4. Hashing
+# Two Sum (indices): [2,7,11,15], target=9 → [0,1]
 
-     
+def twi_sum_hash(arr,target):
+    seen = {}
+    for i in range(len(arr)):
+        total = target - arr[i]
+        if total in seen:
+            return [seen[total],i]
+        seen[arr[i]] = i
+    return -1
+print(twi_sum_hash([2,7,11,15],9))
+
+# Contains duplicate: [1,2,3,1] → True
+def contains_duplicate(arr):
+    result = set()
+    for i in range(len(arr)):
+        if arr[i] not in result:
+            result.add(arr[i])
+        else:
+            return True
+    return False
+print(contains_duplicate([1,2,3,1]))
+
+# First non-repeating character: "swiss" → "w"
+def non_repeat_char(str1):
+    freq = {}
+    for ch in str1:
+        freq[ch] = freq.get(ch,0) + 1
+    for ch in str1:
+        if freq[ch] == 1:
+            return ch
+    return str1
+print(non_repeat_char("swiss"))
+
+# Frequency of each element: [1,2,2,3,3,3] → {1:1, 2:2, 3:3}
+def frequency(arr):
+    freq = {}
+    for i in arr:
+        freq[i] = freq.get(i,0) + 1
+    return freq
+print(frequency([1,2,2,3,3,3]))
+
+# Find all duplicates: [1,2,3,2,4,1] → [1,2]
+def find_duplicates(arr):
+    freq = {}
+    for i in arr:
+        freq[i] = freq.get(i , 0) + 1
+    result = []
+    for i in freq:
+        if freq[i] > 1:
+            result.append(i)
+    return result
+print(find_duplicates([1,2,3,2,4,1]))
+
+# Missing number (1 to N): [1,2,4,5], N=5 → 3
+# n * (n + 1) / 2
+def missing(arr,n):
+    actual_num = sum(arr)
+    expected_num = n * (n + 1) // 2
+    predicted_num = expected_num - actual_num
+    return predicted_num
+print(missing([1,2,4,5],5))
+
+# Majority element (> n/2 times): [2,2,1,1,1,2,2] → 2
+# n / 2 se jyada wale n = 7 then 7/2 = 3.5 se jada = 2
+
+def majority_element(arr):
+    freq = {}
+    n = len(arr)
+    for i in arr:
+        freq[i] = freq.get(i,0) + 1
+    for i in arr:
+        if freq[i] > n // 2:
+            return i
+    return -1
+print(majority_element([2,2,1,1,1,2,2]))
+
+# Group anagrams: ["eat","tea","tan","ate","nat","bat"] → [["eat","tea","ate"],["tan","nat"],["bat"]]
+def group_anagram(words):
+    group = {}
+
+    for word in words:
+        key = "".join(sorted(word))
+
+        if key not in group:
+            group[key] = []
+        group[key].append(word)
+
+    return list(group.values())
+
+print(group_anagram(["eat","tea","tan","ate","nat","bat"]))
+
+# Longest consecutive sequence: [100,4,200,1,3,2] → 4
+def longest_seq(arr):
+    nums = set(arr) #fast execution + not duplicate
+    maxlen = 1
+
+    for i in nums:
+        if i-1 not in nums:
+            curr = i
+            length = 1
+
+        while curr + 1 in nums:
+            curr += 1
+            length += 1
+
+        maxlen = max(length,maxlen)
+
+    return maxlen
+print(longest_seq([100,4,200,1,3,2]))
+
+# Sorting 
+# Bubble sort: [5,1,4,2,8] → [1,2,4,5,8]  O(n*2) , O(1)
+def bubble_sort(arr):
+    n = len(arr)
+
+    for i in range(n):
+        for j in range(n-i-1):
+            if arr[j] > arr[j+1]:
+                arr[j] , arr[j+1] = arr[j+1] , arr[j]
+    return arr
+print(bubble_sort([2,3,1,4,6,5]))
+
+# Selection sort: [64,25,12,22,11] → [11,12,22,25,64] O(n),O(n)
+def selection_sort(arr):
+    n = len(arr)
+    for i in range(n):
+        min_index = i
+        for j in range(i+1,n):
+            if arr[j] < arr[min_index]:
+                min_index = j 
+        arr[i] , arr[min_index] = arr[min_index] , arr[i]
+    return arr
+print(selection_sort([64,25,12,22,11])) 
+
+# Insertion sort: [12,11,13,5,6] → [5,6,11,12,13] O(n),O(n)
+def insertion_sort(arr):
+    n = len(arr)
+    for i in range(1,n):
+        key = arr[i]
+        j = i-1
+
+        while j >= 0 and key < arr[j]:
+            arr[j+1] = arr[j]
+            j -= 1
+        arr[j+1] = key 
+    return arr
+print(insertion_sort([12,11,13,5,6]))
+
+# Merge sort: [38,27,43,3,9,82,10] → [3,9,10,27,38,43,82]
+# time: O(n log n) space : O(n)
+def merge_sort(arr):
+    if len(arr) <= 1:
+        return arr
+    m = len(arr) // 2
+    l = merge_sort(arr[:m])
+    r = merge_sort(arr[m:])
+    result = []
+    i= 0
+    j= 0
+
+    while i < len(l) and j < len(r):
+        if l[i] <= r[j]:
+            result.append(l[i])
+            i+= 1
+        else:
+            result.append(r[j])
+            j+= 1
+    return result + l[i:] + r[j:]
+print(merge_sort([38,27,43,3,9,82,10]))
 
 
 

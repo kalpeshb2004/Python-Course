@@ -1,18 +1,19 @@
-def container_most_water(arr):
-    left = 0
-    right = len(arr) - 1
-    max_area = 0
+def merge_sort(arr):
+    if len(arr) <= 1:
+        return arr
+    m = len(arr) // 2
+    l = merge_sort(arr[:m])
+    r = merge_sort(arr[m:])
+    result = []
+    i= 0
+    j= 0
 
-    while left < right:
-        width = right - left
-        height = min(arr[left] , arr[right])
-        area = width * height
-        max_area = max(area,max_area)
-
-        if arr[left] < arr[right]:
-            left += 1
+    while i < len(l) and j < len(r):
+        if l[i] <= r[j]:
+            result.append(l[i])
+            i+= 1
         else:
-            right -= 1
-
-    return max_area
-print(container_most_water([1,8,6,2,5,4,8,3,7]))
+            result.append(r[j])
+            j+= 1
+    return result + l[i:] + r[j:]
+print(merge_sort([38,27,43,3,9,82,10]))
