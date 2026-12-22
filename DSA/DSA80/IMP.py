@@ -615,8 +615,88 @@ def merge_sort(arr):
     return result + l[i:] + r[j:]
 print(merge_sort([38,27,43,3,9,82,10]))
 
+# Merge two unsorted arrays and sort: [5,1,9], [4,8,2] → [1,2,4,5,8,9] time O(N log N) aur space O(N)
+
+def merge_unsorted_arr(arr1,arr2):
+    arr = []
+    for x in arr1:
+        arr.append(x)
+    for x in arr2:
+        arr.append(x)
+    return merge_sort(arr)
 
 
+def merge_sort(arr):
+    if len(arr) <= 1:
+        return arr
+    
+    m = len(arr) // 2
+    l = merge_sort(arr[:m])
+    r = merge_sort(arr[m:])
+    result = []
+    i = 0
+    j = 0
+
+    while i < len(l) and j < len(r):
+        if l[i] <= r[j]:
+            result.append(l[i])
+            i+=1
+        else:
+            result.append(r[j])
+            j+=1
+    return result + l[i:] + r[j:]
+
+print(merge_unsorted_arr([5,1,9], [4,8,2]))
+
+# Check if array is sorted: [1,2,2,3] → True
+def is_sorted(arr):
+
+    for fast in range(len(arr) - 1):
+        if arr[fast] > arr[fast+1]:
+            return False
+    return True
+print(is_sorted([1,9,2,3]))
+print(is_sorted([1,2,2,3]))
+
+# Sort 0s and 1s: [0,1,0,1,1,0] → [0,0,0,1,1,1]
+def sort_zeros_ones(arr):
+    left = 0
+    right = len(arr) - 1
+
+    while left < right:
+        if arr[left] == 0:
+            left += 1
+        elif arr[right] == 1:
+            right -= 1
+        else:
+            arr[left] ,arr[right] = arr[right] , arr[left]
+            left += 1
+            right -= 1
+    return arr
+print(sort_zeros_ones([0,1,0,1,1,0])) 
+
+    
+# Sort in descending order: [3,1,4,1,5] → [5,4,3,1,1]
+# i am doing it by using merge sort
+def descending_merge_sort(arr):
+    if len(arr) <= 1:
+        return arr
+    
+    m = len(arr) // 2
+    l = descending_merge_sort(arr[:m])
+    r = descending_merge_sort(arr[m:])
+    result = []
+    i = 0 
+    j = 0
+    while i < len(l) and j < len(r):
+        if l[i] >= r[j]:
+            result.append(l[i])
+            i+= 1
+        else:
+            result.append(r[j])
+            j+=1
+    return result + l[i:] + r[j:]
+print(descending_merge_sort([3,1,4,1,5]))
 
 
 
