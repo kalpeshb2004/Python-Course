@@ -1,20 +1,16 @@
-def max_vowels(str1,k):
-    vowels = "aeiou"
-    if len(str1) < k:
-        return 0
+def longest_substring(str1):
+    seen = set()
+    left = 0
+    best = 0
 
-    count = 0
-    for ch in str1[:k]:
-        if ch in vowels:
-         count += 1
-    best = count
+    for right in range(len(str1)):
+        if str1[right] in seen:
+            seen.remove(str1[left])
+            left += 1
 
-    for i in range(k,len(str1)):
-        if str1[i] in vowels:
-            count+= 1
-        if str1[i-k] in vowels:
-            count-= 1
-        best = max(best,count)
-    return best
-print(max_vowels("abciiidef",3))
-print(max_vowels("bcdfg", 3))  
+        seen.add(str1[right])
+        best = max(best,right - left + 1)
+
+    return best 
+
+print(longest_substring("abcabcbb"))

@@ -771,8 +771,37 @@ def max_vowels(str1,k):
 print(max_vowels("abciiidef",3))
 print(max_vowels("bcdfg", 3))  
 
+# Contains duplicate within K distance: [1,2,3,1], k=3 → True
+def dist(arr,k):
+    seen = {}
 
+    for i in range(len(arr)):
+        if arr[i] in seen and i - seen[arr[i]] <= k:
+            return True
+        seen[arr[i]] = i
+    return False
 
+print(dist([1,2,3,1],3))
+
+# Longest substring without repeating characters: "abcabcbb" → 3
+# very important Q **********
+# variable sliding window problem 
+def longest_substring(str1):
+    seen = set()
+    left = 0
+    best = 0
+
+    for right in range(len(str1)):
+        if str1[right] in seen:
+            seen.remove(str1[left])
+            left += 1
+
+        seen.add(str1[right])
+        best = max(best,right - left + 1)
+
+    return best 
+
+print(longest_substring("abcabcbb"))
 
 
 
