@@ -109,9 +109,9 @@ def max_volwels(str,k):
 
     count = 0
     for ch in str[:k]:
-        count += 1
-
+         count += 1
     best = count
+    
     for i in range(k,n):
         if str[i] in volwels:
             count += 1

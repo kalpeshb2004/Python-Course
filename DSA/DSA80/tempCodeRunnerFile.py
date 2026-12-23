@@ -1,19 +1,20 @@
-def descending_merge_sort(arr):
-    if len(arr) <= 1:
-        return arr
-    
-    m = len(arr) // 2
-    l = descending_merge_sort(arr[:m])
-    r = descending_merge_sort(arr[m:])
-    result = []
-    i = 0 
-    j = 0
-    while i < len(l) and j < len(r):
-        if l[i] >= r[j]:
-            result.append(l[i])
-            i+= 1
-        else:
-            result.append(r[j])
-            j+=1
-    return result + l[i:] + r[j:]
-print(descending_merge_sort([3,1,4,1,5]))
+def max_vowels(str1,k):
+    vowels = "aeiou"
+    if len(str1) < k:
+        return 0
+
+    count = 0
+    for ch in str1[:k]:
+        if ch in vowels:
+         count += 1
+    best = count
+
+    for i in range(k,len(str1)):
+        if str1[i] in vowels:
+            count+= 1
+        if str1[i-k] in vowels:
+            count-= 1
+        best = max(best,count)
+    return best
+print(max_vowels("abciiidef",3))
+print(max_vowels("bcdfg", 3))  

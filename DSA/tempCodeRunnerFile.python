@@ -1,0 +1,20 @@
+def max_volwels(str,k):
+    volwels = "aeiou"
+    n = len(str)
+    if n < k:
+        return 0
+
+    count = 0
+    for ch in str[:k]:
+         count += 1
+    best = count
+    
+    for i in range(k,n):
+        if str[i] in volwels:
+            count += 1
+        if str[i - k] in volwels:
+            count -= 1
+        best = max(best,count)
+    return count
+
+print(max_volwels("bcdfg",3))

@@ -699,6 +699,77 @@ def descending_merge_sort(arr):
 print(descending_merge_sort([3,1,4,1,5]))
 
 
+# 6. Sliding Window
+# Max sum of subarray of size K: [2,1,5,1,3,2], k=3 → 9
+def max_sumarray(arr,k):
+    n = len(arr)
+    if n < k:
+        return 0
+
+    window_sum = sum(arr[:k])
+    max_sum = window_sum
+
+    for i in range(k,n):
+        window_sum += arr[i]
+        window_sum -= arr[i-k]
+        max_sum = max(window_sum,max_sum)
+    return max_sum
+print(max_sumarray([2,1,5,1,3,2],3))
+
+# Min sum of subarray of size K: [4,2,1,7,8,1,2,8,1,0], k=3 → 7
+def min_sumarray(arr,k):
+    n = len(arr)
+    if n < k:
+        return 0
+
+    window_sum = sum(arr[:k])
+    min_sum = window_sum
+
+    for i in range(k,n):
+        window_sum += arr[i]
+        window_sum -= arr[i-k]
+        min_sum = min(window_sum,min_sum)
+    return min_sum
+print(min_sumarray([4,2,1,7,8,1,2,8,1,0],3))
+
+# Maximum average subarray: [1,12,-5,-6,50,3], k=4 → 12.75
+def max_avgarray(arr,k):
+    n = len(arr)
+    if n < k:
+        return 0
+
+    window_sum = sum(arr[:k]) 
+    avg_sum = window_sum / k
+
+    for i in range(k,n):
+        window_sum += arr[i]
+        window_sum -= arr[i-k]
+        avg_sum = max(avg_sum,window_sum/k)
+    return avg_sum
+print(max_avgarray([1,12,-5,-6,50,3],4))
+
+
+# Max vowels in substring of size K: "abciiidef", k=3 → 3
+def max_vowels(str1,k):
+    vowels = "aeiou"
+    if len(str1) < k:
+        return 0
+
+    count = 0
+    for ch in str1[:k]:
+        if ch in vowels:
+         count += 1
+    best = count
+
+    for i in range(k,len(str1)):
+        if str1[i] in vowels:
+            count+= 1
+        if str1[i-k] in vowels:
+            count-= 1
+        best = max(best,count)
+    return best
+print(max_vowels("abciiidef",3))
+print(max_vowels("bcdfg", 3))  
 
 
 
