@@ -744,11 +744,12 @@ def max_avgarray(arr,k):
     for i in range(k,n):
         window_sum += arr[i]
         window_sum -= arr[i-k]
-        avg_sum = max(avg_sum,window_sum/k)
+        avg_sum = max(avg_sum,window_sum / k)
     return avg_sum
 print(max_avgarray([1,12,-5,-6,50,3],4))
 
 
+# Variable sliding window start ***********
 # Max vowels in substring of size K: "abciiidef", k=3 → 3
 def max_vowels(str1,k):
     vowels = "aeiou"
@@ -803,9 +804,65 @@ def longest_substring(str1):
 
 print(longest_substring("abcabcbb"))
 
+# Minimum size subarray sum: target=7, [2,3,1,2,4,3] → 2
+# subarray ka sum target ke >= wala size return katana he o bhi minimum size hi return karana he 
+# sliding window 
 
+def min_sum_subarray_size(arr,target):
+    left = 0
+    sum = 0
+    best = float("inf")
 
+    for right in range(len(arr)):
+        sum += arr[right]
 
+        while sum >= target:
+            best = min(best , right - left + 1)
+            sum -= arr[left]
+            left += 1
+            
+    return 0 if best == float("inf") else best
 
+print(min_sum_subarray_size([2,3,1,2,4,3],7))
 
+# Longest subarray with sum ≤ S (positives): [2,1,3,1,1], S=5 → 3
+# subarray ka sum target ke <= s wala size return katana he o bhi maximum size hi return karana he 
+def max_subarray_size_sum(arr,target):
+    left = 0
+    best = 0
+    sum = 0
 
+    for right in range(len(arr)):
+        sum += arr[right]
+
+        while sum > target:
+            sum -= arr[left]
+            left += 1
+        best = max(best,right-left+1)
+    return best
+print(max_subarray_size_sum([2,1,3,1,1],5))
+
+# fixed sized sliding window 
+# longest consecutive sequence III o(n) o(1)
+# maz k zero ko swap karke max 1 ki len retuen karana he 
+def longest_ones(arr, k):
+    left = 0
+    zeros = 0          # window me abhi kitne zeros hain
+    best = 0
+
+    for right in range(len(arr)):
+        if arr[right] == 0:
+            zeros += 1                      # naya zero window me aaya
+
+        while zeros > k:                    # zeros zyada ho gaye, window galat hai
+            if arr[left] == 0:
+                zeros -= 1                  # jo zero bahar ja raha hai
+            left += 1                       # window chhoti karo
+
+        best = max(best, right - left + 1)  # window sahi hai, length note karo
+
+    return best
+
+print(longest_ones([1,1,1,0,0,0,1,1,1,1,0], 2))   # 6
+print(longest_ones([1,0,1,1,0], 1))               # 4
+print(longest_ones([0,0,0], 0))                   # 0

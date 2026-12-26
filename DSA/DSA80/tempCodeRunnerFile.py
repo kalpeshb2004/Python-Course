@@ -1,18 +1,14 @@
-def solution(arr,k):
-    if len(arr) < k:
-        return 0
-    count = 0
+def max_subarray_size_sum(arr,target):
+    left = 0
     best = 0
-    window_sum = 0
-    for i in range(len(arr)):
-        window_sum += arr[i]
-        best = max(window_sum , best)
-        count += 1
-        if best == k:
-            return count
-        elif best > k:
-            window_sum -= arr[0]
-            count -= 1
+    sum = 0
 
-    return -1
-print(solution([1,2,3,2,1],5))
+    for right in range(len(arr)):
+        sum += arr[right]
+
+        while sum > target:
+            sum -= arr[left]
+            left += 1
+        best = max(best,right-left+1)
+    return best
+print(max_subarray_size_sum([2,1,3,1,1],5))
