@@ -372,7 +372,21 @@ def square_array(arr):
     return result[::-1]
 
 print(square_array([-4, -1, 0, 3, 10]))
-         
 
+# Replace a word, no replace()/split(): "I love Java", Java→Python → "I love Python"
+         
+def replace_word(str,word):
+    str = str.split(" ")
+    result = []
+
+    for x in str:
+        if x == word:
+            result.append("python")
+        else:
+            result.append(x)
+
+    return " ".join(result)
+
+print(replace_word("I love Java","Java"))
 
 

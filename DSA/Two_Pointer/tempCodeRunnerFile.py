@@ -1,13 +1,12 @@
-def  palindrome(s):
-    s = list(s)
-    left = 0
-    right = len(s) - 1
+def replace_word(str,word):
+    str = str.split(" ")
+    result = []
 
-    while left < right:
-        if s[left] == s[right]:
-            return True
-        left += 1
-        right -= 1
-    return False
+    for x in str:
+        if x == word:
+            result.append("python")
+        else:
+            result.append(x)
+    return " ".join(result)
 
-print(palindrome("mardam"))
+print(replace_word("I love Java","Java"))

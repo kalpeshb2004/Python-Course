@@ -1,16 +1,18 @@
-def longest_substring(str1):
-    seen = set()
-    left = 0
+def solution(arr,k):
+    if len(arr) < k:
+        return 0
+    count = 0
     best = 0
+    window_sum = 0
+    for i in range(len(arr)):
+        window_sum += arr[i]
+        best = max(window_sum , best)
+        count += 1
+        if best == k:
+            return count
+        elif best > k:
+            window_sum -= arr[0]
+            count -= 1
 
-    for right in range(len(str1)):
-        if str1[right] in seen:
-            seen.remove(str1[left])
-            left += 1
-
-        seen.add(str1[right])
-        best = max(best,right - left + 1)
-
-    return best 
-
-print(longest_substring("abcabcbb"))
+    return -1
+print(solution([1,2,3,2,1],5))

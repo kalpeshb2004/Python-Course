@@ -1,12 +1,11 @@
 # # reverse a string
-# word = 'kalpesh'
-# print(word[::-1])
+word = 'kalpesh'
 
-# reverse = ""
-# for w in word:
-#     reverse = w + reverse
+reverse = ""
+for w in word:
+    reverse = w + reverse
 
-# print(reverse)
+print(reverse)
 
 # string palindrom
 # word = 'nayak'
