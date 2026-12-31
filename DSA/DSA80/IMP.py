@@ -866,3 +866,29 @@ def longest_ones(arr, k):
 print(longest_ones([1,1,1,0,0,0,1,1,1,1,0], 2))   # 6
 print(longest_ones([1,0,1,1,0], 1))               # 4
 print(longest_ones([0,0,0], 0))                   # 0
+
+# 7 . Binary Search 
+# Binary search algorithm 
+# approach : arr ko 2 part me divide karo mid se 
+            #  agar mid == he to return element  
+            # agar mid  se < less he left += 1
+            # agar mid  se > greater he right -= 1 
+
+def binary_search(arr,target):
+    left = 0
+    right = len(arr) - 1
+
+    while left <= right:
+        mid = left + (right - left) // 2
+
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    return mid
+print(binary_search([2,4,5,7,9],7))
+
+
+        
