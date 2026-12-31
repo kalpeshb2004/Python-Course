@@ -873,13 +873,14 @@ print(longest_ones([0,0,0], 0))                   # 0
             #  agar mid == he to return element  
             # agar mid  se < less he left += 1
             # agar mid  se > greater he right -= 1 
+# Q : search / first / last / inseart / maximum / minimum type
 
 def binary_search(arr,target):
     left = 0
     right = len(arr) - 1
 
     while left <= right:
-        mid = left + (right - left) // 2
+        mid = (left + right) // 2
 
         if arr[mid] == target:
             return mid
@@ -889,6 +890,81 @@ def binary_search(arr,target):
             right = mid - 1
     return mid
 print(binary_search([2,4,5,7,9],7))
+
+# Search insert position: [1,3,5,6], target=2 → 1 
+def search_insert_pos(arr,target):
+    left = 0
+    right = len(arr) - 1
+
+    while left <= right:
+        mid = (left + right) // 2
+
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+
+    return left
+
+print(search_insert_pos([1,3,5,7],2))
+
+# Square root (integer): 8 → 2
+def square_root(no):
+    left = 0
+    right = no
+    ans = 0
+
+    while left <= right:
+        mid = (left + right) // 2
+        if mid * mid <= no:
+            ans = mid 
+            left = mid + 1
+        else:
+            right = mid - 1
+    return ans
+
+print(square_root(8))
+
+# Perfect square check: 16 → True
+def perfect_square(no):
+    left = 1
+    right = no
+    ans = 0
+
+    while left <= right:
+        mid = (left + right) // 2
+
+        if mid * mid <= no:
+            ans = mid
+            left = mid + 1
+        else:
+            right = mid - 1
+
+    return ans * ans == no
+
+print(perfect_square(8))
+print(perfect_square(16))
+
+# Count occurrences in sorted array: [1,2,2,2,3], target=2 → 3
+# no need binary search
+def count_occurance(arr,target):
+
+    count = 0
+    for i in arr:
+        if i == target:
+            count += 1
+    return count
+
+print(count_occurance([1,2,2,2,3],2))
+
+
+
+
+
+
+
 
 
         
