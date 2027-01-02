@@ -889,7 +889,7 @@ def binary_search(arr,target):
         else:
             right = mid - 1
     return mid
-print(binary_search([2,4,5,7,9],7))
+print(binary_search([2,4,5,7,7,9],7))
 
 # Search insert position: [1,3,5,6], target=2 → 1 
 def search_insert_pos(arr,target):
@@ -958,6 +958,132 @@ def count_occurance(arr,target):
     return count
 
 print(count_occurance([1,2,2,2,3],2))
+
+# First and last position: [5,7,7,8,8,10], target=8 → [3,4]
+# Haan, optimal hai. Time O(log n), space O(1).
+# Time O(log n): do binary search hain, aur har ek O(log n) hai
+# Space O(1): sirf left, right, mid, first, last, koi extra array nahi.
+def first_last_pos(arr,target):
+    left = 0
+    right = len(arr) - 1
+    first = 0
+    last = 0
+
+    while left <= right:
+        mid = (left + right) // 2
+        if arr[mid] == target:
+            first = mid #binary search last element search karata he isliye 
+            right = mid - 1 # left me search karne bola agar aur element hua to o store hoga 
+        elif arr[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    
+    left = 0
+    right = len(arr) - 1 
+    while left <= right:
+        mid = (left + right) // 2
+        if arr[mid] == target:
+            last = mid
+            left = mid + 1
+        elif arr[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+
+    return [first,last]
+# 2 search ke liye 2 loop use kiye he
+print(first_last_pos([5,7,7,8,8,10],8))
+
+# Floor of x in sorted array: [1,2,8,10], x=5 → 2
+# Sorted array me sabse bada element dhundo jo x ke barabar ya usse chhota ho.
+
+def floorX(arr,x):
+    left = 0
+    right = len(arr) - 1
+    ans = 0
+
+    while left <= right:
+        mid = (left + right) - 1
+        if arr[mid] <= x:
+            ans = arr[mid]
+            left = mid + 1
+        else:
+            right = mid - 1
+    return ans
+print(floorX([1,2,8,10],5))
+
+# Peak element index: [1,2,3,1] → 2
+# Array me wo index dhundo jahan ka element apne dono padosiyon (left aur right) se bada ho. Index batao, value nahi.
+def peak_element(arr):
+    left = 0
+    right = len(arr) - 1
+    ans = 0
+
+    while left <= right:
+        mid = (left + right) // 2
+        if arr[mid] < arr[mid + 1]:
+            left = mid + 1
+        else:
+            right = mid - 1
+
+    return left
+
+print(peak_element([1,2,3,1]))
+
+
+# Minimum in rotated sorted array: [3,4,5,1,2] → 1
+# original arr after rotation [1,2,3,4,5]
+# mid ko hamesha right se compare karo 
+# agar mid bada he right se mtlb mid bade wale hisse me he aur minimum right me he to left = mid + 1 karo
+# agar nahi he to mtlb minimum left me he aur right me mid daaldo 
+
+def rotate_arr_min(arr):
+    left = 0
+    right = len(arr) - 1
+
+    while left < right:
+        mid = (left + right) // 2
+        if arr[mid] > arr[right]:
+            left = mid + 1
+        else:
+            right = mid
+    return arr[left]
+
+print(rotate_arr_min([3,4,5,1,2])) 
+
+# Search in rotated sorted array: [4,5,6,7,0,1,2], target=0 → 4
+# TC = O(log n)
+# SC = O(1)
+def search_sorted_arr(arr, target):
+    left = 0
+    right = len(arr) - 1
+
+    while left <= right:
+        mid = (left + right) // 2
+
+        if arr[mid] == target:
+            return mid
+
+        if arr[left] <= arr[mid]:                       # left hissa sorted hai
+            if arr[left] <= target <= arr[mid]:
+                right = mid - 1                         # target left me hai
+            else:
+                left = mid + 1
+        else:                                           # right hissa sorted hai
+            if arr[mid] <= target <= arr[right]:
+                left = mid + 1                          # target right me hai
+            else:
+                right = mid - 1
+
+    return -1                                           # loop ke bahar
+
+print(search_sorted_arr([4, 5, 6, 7, 0, 1, 2], 0))   # 4
+print(search_sorted_arr([4, 5, 6, 7, 0, 1, 2], 3))   # -1
+
+            
+
+
 
 
 
